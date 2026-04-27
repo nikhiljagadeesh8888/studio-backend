@@ -553,6 +553,31 @@ export interface ApiInvestmentInvestment extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiLogoLogo extends Struct.CollectionTypeSchema {
+  collectionName: 'logos';
+  info: {
+    displayName: 'logo';
+    pluralName: 'logos';
+    singularName: 'logo';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::logo.logo'> &
+      Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiMyselfMyself extends Struct.SingleTypeSchema {
   collectionName: 'ourselves';
   info: {
@@ -1196,6 +1221,7 @@ declare module '@strapi/strapi' {
       'api::hero-slide.hero-slide': ApiHeroSlideHeroSlide;
       'api::instagram-image.instagram-image': ApiInstagramImageInstagramImage;
       'api::investment.investment': ApiInvestmentInvestment;
+      'api::logo.logo': ApiLogoLogo;
       'api::myself.myself': ApiMyselfMyself;
       'api::project.project': ApiProjectProject;
       'api::service-image.service-image': ApiServiceImageServiceImage;

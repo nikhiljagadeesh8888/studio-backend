@@ -101,6 +101,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
       acquireConnectionTimeout: 60000,
     },
   };
+  
 };
 
 export default config;
